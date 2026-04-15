@@ -3,153 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>許紘熏的個人職涯網頁</title>
+    <title>許紘熏 | 個人職涯網頁與履歷</title>
     <style>
         :root {
-            --primary-color: #2b3a42;
-            --secondary-color: #3f5765;
-            --accent-color: #ef6c00;
-            --bg-color: #f4f7f6;
-            --text-color: #333;
+            --primary: #1a2a6c;
+            --accent: #f2a154;
+            --text-light: #f4f4f4;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.8; }
+        
+        /* 頁首 */
         header {
-            background-color: var(--primary-color);
-            color: white;
-            text-align: center;
-            padding: 4rem 1rem;
-            border-bottom: 5px solid var(--accent-color);
+            background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(26, 42, 108, 0.8)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc48?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
         }
-        header h1 {
-            margin-bottom: 0.5rem;
-            font-size: 2.5rem;
-        }
-        .container {
-            max-width: 900px;
-            margin: -2rem auto 2rem;
-            padding: 0 2rem;
-            position: relative;
-        }
-        .card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-        }
-        h2 {
-            color: var(--secondary-color);
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 0.5rem;
-            margin-top: 0;
-            display: inline-block;
-        }
-        .tag {
-            display: inline-block;
-            background: var(--bg-color);
-            color: var(--secondary-color);
-            border: 1px solid var(--secondary-color);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-        }
-        .highlight {
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-        /* 響應式設計 RWD */
-        .flex-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-        .flex-item {
-            flex: 1 1 calc(50% - 2rem);
-            min-width: 280px;
-        }
-        ul {
-            padding-left: 1.2rem;
-        }
-        @media (max-width: 600px) {
-            .container { padding: 0 1rem; margin-top: 1rem; }
-            .card { padding: 1.5rem; }
-            .flex-item { flex: 1 1 100%; }
-            header h1 { font-size: 2rem; }
+        header h1 { font-size: 3.5rem; letter-spacing: 5px; color: var(--accent); margin-bottom: 10px; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 50px 20px; }
+
+        /* 章節設定 */
+        section { margin-bottom: 60px; }
+        h2 { font-size: 2rem; border-left: 5px solid var(--accent); padding-left: 15px; margin-bottom: 30px; color: var(--accent); }
+
+        /* 響應式網格 */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); padding: 30px; border-radius: 15px; transition: 0.3s; border: 1px solid #333; }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+        /* 具體內容 */
+        .ucan-box { background: #252525; padding: 25px; border-radius: 10px; margin-top: 15px; }
+        .highlight { color: var(--accent); font-weight: bold; }
+        ul { list-style: none; }
+        li::before { content: "▹ "; color: var(--accent); }
+
+        /* RWD 手機版調整 */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>許紘熏的職涯與技術履歷</h1>
-    <p>靜宜大學資訊管理學系 ｜ 結合資料庫架構與後端開發的系統工程師</p>
-</header>
+    <header>
+        <h1>許紘熏</h1>
+        <p>靜宜大學 資訊管理學系 | 實用型(R) x 研究型(I) 跨領域技術人才</p>
+    </header>
 
-<div class="container">
-    <div class="card">
-        <h2>📊 UCAN 職涯測驗結果</h2>
-        <div class="flex-container">
-            <div class="flex-item">
-                <p><strong>施測平台：</strong> 大專校院就業職能平台 (UCAN)</p>
-                <p><strong>職業性格代碼：</strong> <span class="highlight">RI (實用型 R、研究型 I)</span></p>
-                <p><strong>分數分佈：</strong> 實用型 8 分 / 研究型 5 分</p>
+    <div class="container">
+        <section>
+            <h2>📊 UCAN 職涯分析結果</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>職業性格：<span class="highlight">RI 代碼</span></h3>
+                    <div class="ucan-box">
+                        <p><strong>實用型 (R)：</strong>喜歡動手操作、按部就班完成技術性工作。我的得分為 8 分 (PR 88)，展現極高的實作潛力。</p>
+                        <p><strong>研究型 (I)：</strong>善於思考分析、解決具挑戰性的問題。我的得分為 5 分 (PR 59)。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>興趣優勢領域</h3>
+                    <ul>
+                        <li>資訊科技 (IT)</li>
+                        <li>科學、技術、工程、數學 (STEM)</li>
+                        <li>製造與物流運輸</li>
+                    </ul>
+                </div>
             </div>
-            <div class="flex-item">
-                <p><strong>個人特質分析：</strong><br>
-                「實用型」的特質讓我喜歡親自動手操作、按部就班地完成技術性工作，這反映在我對程式撰寫與系統架設的熱忱；而「研究型」則賦予我冷靜分析與邏輯推理的能力。兩者結合，使我非常適合從事需要拆解業務邏輯並實際開發部署的 MIS 與後端工程領域。</p>
+        </section>
+
+        <section>
+            <h2>🎯 目標工作：伺服器硬體維修工程師</h2>
+            <div class="card" style="width: 100%;">
+                <p><strong>公司名稱：</strong>緯穎科技開發股份有限公司 (Wiwynn)</p>
+                <p><strong>工作內容：</strong>負責 Data Center 伺服器的硬體診斷、故障排除與維修作業。</p>
+                <p><strong>適合原因：</strong>此職缺完美契合我「實用型」喜歡動手修護的特質，與資管系背景的硬體知識儲備。</p>
+                <p><a href="https://www.104.com.tw/job/8aoiw" target="_blank" style="color:var(--accent);">點此查看 104 職缺詳情</a></p>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="card">
-        <h2>💼 目標職缺分析</h2>
-        <p><strong>公司名稱：</strong> [請在此填入 104 職缺的公司名稱]</p>
-        <p><strong>職務名稱：</strong> [請在此填入 104 的職缺名稱，例如：MIS 系統工程師]</p>
-        <p><strong>工作內容與需求配對：</strong></p>
-        <ul>
-            <li><strong>系統與資料庫維護：</strong> 負責企業內部系統的穩定運作與資料庫管理。</li>
-            <li><strong>後端程式開發：</strong> 協助內部管理系統的功能開發與 API 撰寫。</li>
-            <li><strong>跨部門溝通：</strong> 理解使用者需求並轉化為系統規格。</li>
-        </ul>
-        <p><em>(註：請根據你 104 網址內的實際工作內容修改上述三點)</em></p>
-    </div>
+        <section>
+            <h2>📝 自傳履歷：為何我適合？</h2>
+            <div class="card">
+                <p>本人就讀於<strong>靜宜大學資訊管理學系</strong>，擁有深厚的資訊邏輯訓練。根據 UCAN 測驗，我的實用型 (R) 特質非常顯著，這使我在面對繁瑣的硬體維護工作時，能保持專注與耐心。</p>
+                <br>
+                <p>在校期間，我對於電腦組裝與硬體測試有著濃厚興趣。伺服器維修工程師不僅需要體力與技術（R），更需要冷靜的邏輯判斷來分析故障原因（I）。我有信心能運用細緻的觀察力與精確的操作，確保每一台伺服器都能維持高效能運作。</p>
+            </div>
+        </section>
 
-    <div class="card">
-        <h2>📝 自傳與適任說明</h2>
-        <p>我是許紘熏，目前就讀於靜宜大學資訊管理學系大二。我的性格結合了「動手實作」與「邏輯分析」，對於後端系統架構與資料庫管理抱有極高的熱忱，我相信自己具備勝任貴公司 MIS 相關職務的核心潛力。</p>
-        
-        <p>在技術實務方面，我具備扎實的關聯式資料庫設計能力。我曾獨立完成如「Tiny College」等案例的業務邏輯分析，從定義商業規則、繪製 Crow's Foot ERD，一路實踐到符合 3NF 正規化的資料庫結構設計。此外，我也熟悉 Python 程式設計與 Flask 網頁框架，能夠建構本地端伺服器、處理路由邏輯並結合 HTML 模板渲染前端畫面。</p>
-        
-        <p>除了硬實力，MIS 更需要專案管理與使用者思維。我曾主導「大甲老街數位策展」的企劃，統籌光雕投影內容、展覽動線與團隊協作分工；我也對資訊安全與心理學有涉獵，曾實作以「恐懼」為核心驅動力的社交工程防範腳本。這些經驗培養了我從「系統底層」到「終端使用者體驗」的全局觀。我期許能將這些跨領域的整合能力與技術，貢獻於貴公司的系統優化與開發中。</p>
-        
-        <div style="margin-top: 1.5rem;">
-            <span class="tag">關聯式資料庫 (ERD/3NF)</span>
-            <span class="tag">Python / Flask 後端開發</span>
-            <span class="tag">系統分析與邏輯推理</span>
-            <span class="tag">專案企劃與跨域整合</span>
-        </div>
+        <section>
+            <h2>🚀 大二生的自我充實計畫</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>學術修課規劃</h3>
+                    <p>專攻「電腦網路基礎」與「系統管理」，並選修「硬體實驗」課程，強化對主機板架構的理解。</p>
+                </div>
+                <div class="card">
+                    <h3>技能與證照</h3>
+                    <p>計畫在大三前考取 <strong>CompTIA A+</strong> 或 <strong>Linux+</strong> 國際認證，證明具備伺服器維修的基本門檻。</p>
+                </div>
+                <div class="card">
+                    <h3>實務與社團</h3>
+                    <p>加入資管系學會資訊組，協助維護系上電腦設備，並尋找相關科技廠（如緯穎、廣達）的寒暑期實習機會。</p>
+                </div>
+            </div>
+        </section>
     </div>
-
-    <div class="card">
-        <h2>🚀 未來兩年的自我充實規劃</h2>
-        <p>為了能在畢業前成為一位即戰力的系統工程師，我為自己訂立了以下發展藍圖：</p>
-        <ul>
-            <li><strong>技術深化與修課規劃：</strong> 大三將著重於進階資料庫管理、網路安全與伺服器架設相關課程。計畫進一步精進 Python 後端技術，並學習一套現代前端框架（如 Vue.js），達成獨立全端開發的目標。</li>
-            <li><strong>跨領域專案結合：</strong> 我本身對 3D 角色建模與公仔製作有濃厚興趣（熟悉 ZBrush 等工具），未來計畫結合 WebGL 或 Three.js 網頁技術，打造一個能 3D 預覽與展示比例模型的互動式個人網站。</li>
-            <li><strong>資安研習與社群參與：</strong> 延續之前對社交工程腳本的研究，我計畫參加校外資訊安全相關的研習營或 CTF 競賽，同時參與開源社群（如 PyCon），了解業界最新的技術趨勢與防護實務。</li>
-        </ul>
-    </div>
-</div>
 
 </body>
 </html>
